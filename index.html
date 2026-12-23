@@ -311,14 +311,14 @@
       <div class="vs-hero">
         <div>
           <h2>🎙 Voice Auditions &amp; Video Remake Studio</h2>
-          <p>Audition all 10 American female <strong>ElevenLabs v4</strong> voices tailored for this portfolio, then recreate any <strong>:15 or :30</strong> cut (16:9 or 9:16) with your chosen voice, studio commercial music bed, and locked pronunciation rules.</p>
+          <p>Audition the complete <strong>18-voice ElevenLabs v4 roster</strong> (Southern Male, Southern Female &amp; National Female commercial voices) tailored for this portfolio, then recreate any <strong>:15 or :30</strong> cut (16:9 or 9:16) with your chosen voice, studio commercial music bed, and locked pronunciation rules.</p>
         </div>
         <div class="vs-status-pill" id="vs-engine-pill"><span class="vs-dot"></span><span id="vs-engine-label">Checking Studio Engine…</span></div>
       </div>
 
-      <div class="vs-section-title">
-        <span>Step 1 — Audition Studio Voices (10 American Female Voices)</span>
-        <span style="font-size:11px;color:var(--muted);letter-spacing:0.08em;">Click Play to audition • Select to load into Remake Studio</span>
+      <div class="vs-section-title" style="flex-wrap:wrap;gap:12px;">
+        <span>Step 1 — Audition Studio Voices (18 Voices • Shared Roster)</span>
+        <div class="filters" id="vs-voice-filters" style="margin:0;"></div>
       </div>
       <div class="audition-grid" id="vs-audition-grid"></div>
 
@@ -642,6 +642,7 @@
         .replace(/\bMosca\b/gi, "Moss-ka")
         .replace(/\bBoschini\b/gi, "Bos-kee-nee")
         .replace(/\btheairconditioningspecialist\.com\b/gi, "the air conditioning specialist dot com")
+        .replace(/\bclarkheatingandcooling\.com\b/gi, "Clark Heating and Cooling dot com")
         .replace(/\bdthvac\.com\b/gi, "D T H V A C dot com")
         .replace(/\bjakesac\.com\b/gi, "Jake's A C dot com")
         .replace(/\bmchalelandscape\.com\b/gi, "McHale Landscape dot com")
@@ -1069,32 +1070,60 @@
       vs.brandId = studioData.brands[0].id;
       vs.voiceId = studioData.auditions[0].id;
 
-      // Render 10 audition cards
-      const grid = document.getElementById("vs-audition-grid");
-      grid.innerHTML = "";
-      studioData.auditions.forEach((aud) => {
-        const card = document.createElement("div");
-        card.className = "aud-card" + (aud.id === vs.voiceId ? " selected" : "");
-        card.dataset.voiceId = aud.id;
-        card.innerHTML =
-          '<div class="aud-top">' +
-            '<h3 class="aud-name">' + aud.name + '</h3>' +
-            '<span class="aud-tag">' + aud.tag + '</span>' +
-          '</div>' +
-          '<p class="aud-note">' + aud.note + '</p>' +
-          '<div class="aud-player">' +
-            '<button type="button" class="aud-play-btn" id="aud-play-' + aud.slug + '">▶</button>' +
-            '<div class="aud-bar-wrap"><div class="aud-bar-fill" id="aud-fill-' + aud.slug + '"></div></div>' +
-            '<span class="aud-time" id="aud-time-' + aud.slug + '">0s</span>' +
-          '</div>' +
-          '<button type="button" class="aud-use-btn">Recreate Video With ' + aud.name + ' →</button>';
-        card.querySelector(".aud-play-btn").onclick = () => vsToggleAudition(aud);
-        card.querySelector(".aud-use-btn").onclick = () => {
-          vsSelectVoice(aud.id);
-          document.getElementById("vs-remake-anchor").scrollIntoView({ behavior: "smooth", block: "start" });
-        };
-        grid.appendChild(card);
-      });
+      // Render filterable 18-voice audition grid
+      let activeVoiceFilter = "all";
+      function renderAuditionGrid() {
+        const fWrap = document.getElementById("vs-voice-filters");
+        const defs = [
+          { id: "all", label: "All Voices (" + studioData.auditions.length + ")" },
+          { id: "southern", label: "Southern (" + studioData.auditions.filter((a) => a.southern).length + ")" },
+          { id: "male", label: "Male (" + studioData.auditions.filter((a) => a.gender === "male").length + ")" },
+          { id: "female", label: "Female (" + studioData.auditions.filter((a) => a.gender === "female").length + ")" },
+        ];
+        if (fWrap) {
+          fWrap.innerHTML = "";
+          defs.forEach((f) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "filter-btn" + (activeVoiceFilter === f.id ? " active" : "");
+            b.textContent = f.label;
+            b.onclick = () => { activeVoiceFilter = f.id; renderAuditionGrid(); };
+            fWrap.appendChild(b);
+          });
+        }
+        const grid = document.getElementById("vs-audition-grid");
+        grid.innerHTML = "";
+        const filtered = studioData.auditions.filter((a) =>
+          activeVoiceFilter === "all" ||
+          (activeVoiceFilter === "southern" && a.southern) ||
+          (activeVoiceFilter === "male" && a.gender === "male") ||
+          (activeVoiceFilter === "female" && a.gender === "female")
+        );
+        filtered.forEach((aud) => {
+          const card = document.createElement("div");
+          card.className = "aud-card" + (aud.id === vs.voiceId ? " selected" : "");
+          card.dataset.voiceId = aud.id;
+          card.innerHTML =
+            '<div class="aud-top">' +
+              '<h3 class="aud-name">' + aud.name + '</h3>' +
+              '<span class="aud-tag">' + aud.tag + '</span>' +
+            '</div>' +
+            '<p class="aud-note">' + aud.note + '</p>' +
+            '<div class="aud-player">' +
+              '<button type="button" class="aud-play-btn" id="aud-play-' + aud.slug + '">▶</button>' +
+              '<div class="aud-bar-wrap"><div class="aud-bar-fill" id="aud-fill-' + aud.slug + '"></div></div>' +
+              '<span class="aud-time" id="aud-time-' + aud.slug + '">0s</span>' +
+            '</div>' +
+            '<button type="button" class="aud-use-btn">Recreate Video With ' + aud.name + ' →</button>';
+          card.querySelector(".aud-play-btn").onclick = () => vsToggleAudition(aud);
+          card.querySelector(".aud-use-btn").onclick = () => {
+            vsSelectVoice(aud.id);
+            document.getElementById("vs-remake-anchor").scrollIntoView({ behavior: "smooth", block: "start" });
+          };
+          grid.appendChild(card);
+        });
+      }
+      renderAuditionGrid();
 
       // Populate Brand & Voice selects
       const bSel = document.getElementById("vs-brand");
