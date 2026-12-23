@@ -114,6 +114,157 @@
       padding: 7px 14px; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
     }
     .dl-btn:hover { background: var(--primary); color: #0c140c; }
+
+    /* ── Voice Auditions & Remake Studio ── */
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-pill {
+      background: transparent; border: 1px solid var(--border); border-radius: 6px; color: var(--muted);
+      padding: 8px 15px; font-family: inherit; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+    }
+    .nav-pill:hover, .nav-pill.active {
+      background: var(--primary); border-color: var(--primary); color: #0c140c;
+    }
+    .recreate-card-btn {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 6px;
+      color: var(--text); padding: 7px 12px; font-family: inherit; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+    }
+    .recreate-card-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    #voice-studio-view { display: none; }
+    .vs-hero {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 26px 28px; margin-bottom: 28px; display: flex; justify-content: space-between;
+      align-items: center; gap: 20px; flex-wrap: wrap;
+    }
+    .vs-hero h2 { margin: 0 0 6px; font-size: 26px; font-weight: 700; }
+    .vs-hero p { margin: 0; font-size: 13px; color: var(--muted); max-width: 720px; line-height: 1.55; }
+    .vs-status-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--muted);
+    }
+    .vs-status-pill.live { border-color: #22c55e; color: #86efac; background: rgba(34,197,94,0.12); }
+    .vs-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+    .vs-section-title {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--primary); margin: 0 0 14px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .audition-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px; margin-bottom: 36px;
+    }
+    .aud-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 18px; display: flex; flex-direction: column; gap: 10px; transition: border-color 0.2s, transform 0.15s;
+    }
+    .aud-card.selected { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+    .aud-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .aud-name { font-size: 17px; font-weight: 700; margin: 0; color: var(--text); }
+    .aud-tag {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 3px 8px; border-radius: 4px; background: var(--surface-alt); color: var(--primary);
+      border: 1px solid var(--border); white-space: nowrap;
+    }
+    .aud-note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted); flex: 1; }
+    .aud-player {
+      display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.28);
+      border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+    }
+    .aud-play-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--primary);
+      color: #0c140c; font-size: 13px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .aud-bar-wrap { flex: 1; height: 6px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; cursor: pointer; }
+    .aud-bar-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.08s linear; }
+    .aud-time { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
+    .aud-use-btn {
+      width: 100%; padding: 9px 12px; border-radius: 6px; border: 1px solid var(--border);
+      background: transparent; color: var(--text); font-family: inherit; font-size: 11px;
+      font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
+    }
+    .aud-use-btn:hover, .aud-card.selected .aud-use-btn {
+      background: var(--primary); border-color: var(--primary); color: #0c140c;
+    }
+
+    .remake-panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 26px 28px; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 28px;
+    }
+    @media (max-width: 960px) { .remake-panel { grid-template-columns: 1fr; } }
+    .vs-field { margin-bottom: 16px; }
+    .vs-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 7px;
+    }
+    .vs-select, .vs-textarea, .vs-input {
+      width: 100%; background: rgba(0,0,0,0.34); border: 1px solid var(--border); border-radius: 8px;
+      color: var(--text); font-family: inherit; font-size: 14px; padding: 11px 13px; outline: none;
+    }
+    .vs-select:focus, .vs-textarea:focus, .vs-input:focus { border-color: var(--primary); }
+    .vs-textarea { min-height: 118px; resize: vertical; line-height: 1.55; }
+    .vs-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .vs-seg { display: flex; gap: 8px; }
+    .vs-seg button {
+      flex: 1; padding: 10px 12px; border-radius: 7px; border: 1px solid var(--border);
+      background: rgba(0,0,0,0.22); color: var(--muted); font-family: inherit; font-size: 12px;
+      font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+    }
+    .vs-seg button.active { background: var(--primary); border-color: var(--primary); color: #0c140c; }
+    .vs-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .vs-btn-main {
+      flex: 1; min-width: 210px; padding: 13px 18px; border-radius: 8px; border: none;
+      background: var(--primary); color: #0c140c; font-family: inherit; font-size: 12px;
+      font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer;
+    }
+    .vs-btn-main:disabled { opacity: 0.55; cursor: wait; }
+    .vs-btn-sec {
+      padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border);
+      background: transparent; color: var(--text); font-family: inherit; font-size: 11px;
+      font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+    }
+    .vs-btn-sec:hover { border-color: var(--primary); color: var(--primary); }
+    .vs-settings {
+      margin-top: 16px; border-top: 1px solid var(--border); padding-top: 14px;
+    }
+    .vs-settings summary {
+      cursor: pointer; font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted); user-select: none;
+    }
+    .vs-settings-body { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .vs-help { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 0; }
+
+    .vs-stage {
+      background: #05070c; border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .vs-stage-video-wrap {
+      position: relative; aspect-ratio: 16 / 9; background: #04060a;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .vs-stage-video-wrap.vertical { aspect-ratio: auto; height: 420px; }
+    .vs-stage-video-wrap video, .vs-stage-video-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .vs-stage-video-wrap.vertical video, .vs-stage-video-wrap.vertical img {
+      width: auto; height: 100%; max-width: 100%; object-fit: contain;
+    }
+    .vs-stage-meta {
+      padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .vs-log {
+      font-size: 12px; line-height: 1.5; color: var(--muted);
+      background: rgba(0,0,0,0.28); border: 1px solid var(--border);
+      border-radius: 7px; padding: 10px 12px; min-height: 44px;
+    }
+    .vs-log.ok { color: #86efac; border-color: rgba(34,197,94,0.4); }
+    .vs-log.err { color: #fca5a5; border-color: rgba(239,68,68,0.4); }
+  
   </style>
 </head>
 <body>
@@ -141,16 +292,121 @@
           <h1 id="hub-title">Landscape Architecture — Video Hub</h1>
           <span id="hub-sub"></span>
         </div>
-        <button class="btn-ghost" id="lock-btn">Lock Hub</button>
+        <div class="header-actions">
+          <button class="nav-pill active" id="nav-videos-btn">Videos</button>
+          <button class="nav-pill" id="nav-studio-btn">🎙 Voice Auditions &amp; Remake</button>
+          <button class="btn-ghost" id="lock-btn">Lock Hub</button>
+        </div>
       </div>
     </header>
-    <main class="main">
+    <main class="main" id="videos-main-view">
       <div class="filter-bar">
         <div class="filters" id="brand-filters"></div>
         <div class="filters" id="aspect-filters"></div>
       </div>
       <div class="grid" id="grid"></div>
     </main>
+    
+    <section id="voice-studio-view" class="main">
+      <div class="vs-hero">
+        <div>
+          <h2>🎙 Voice Auditions &amp; Video Remake Studio</h2>
+          <p>Audition all 10 American female <strong>ElevenLabs v4</strong> voices tailored for this portfolio, then recreate any <strong>:15 or :30</strong> cut (16:9 or 9:16) with your chosen voice, studio commercial music bed, and locked pronunciation rules.</p>
+        </div>
+        <div class="vs-status-pill" id="vs-engine-pill"><span class="vs-dot"></span><span id="vs-engine-label">Checking Studio Engine…</span></div>
+      </div>
+
+      <div class="vs-section-title">
+        <span>Step 1 — Audition Studio Voices (10 American Female Voices)</span>
+        <span style="font-size:11px;color:var(--muted);letter-spacing:0.08em;">Click Play to audition • Select to load into Remake Studio</span>
+      </div>
+      <div class="audition-grid" id="vs-audition-grid"></div>
+
+      <div class="vs-section-title" id="vs-remake-anchor">
+        <span>Step 2 — Recreate a :15 or :30 Cut With New Voice</span>
+      </div>
+      <div class="remake-panel">
+        <div>
+          <div class="vs-field">
+            <label class="vs-label" for="vs-brand"><span>Brand / Practice</span></label>
+            <select id="vs-brand" class="vs-select"></select>
+          </div>
+          <div class="vs-row-2">
+            <div class="vs-field">
+              <div class="vs-label"><span>Spot Length</span></div>
+              <div class="vs-seg">
+                <button type="button" id="vs-len-15" class="active">:15 Spot</button>
+                <button type="button" id="vs-len-30">:30 Spot</button>
+              </div>
+            </div>
+            <div class="vs-field">
+              <div class="vs-label"><span>Aspect Ratio</span></div>
+              <div class="vs-seg">
+                <button type="button" id="vs-asp-169" class="active">16:9 Horizontal</button>
+                <button type="button" id="vs-asp-916">9:16 Vertical</button>
+              </div>
+            </div>
+          </div>
+          <div class="vs-field">
+            <label class="vs-label" for="vs-voice">
+              <span>Selected Voice</span>
+              <button type="button" id="vs-quick-audition" class="recreate-card-btn" style="padding:4px 9px;">▶ Hear Sample</button>
+            </label>
+            <select id="vs-voice" class="vs-select"></select>
+          </div>
+          <div class="vs-field">
+            <label class="vs-label" for="vs-script">
+              <span>Voiceover Script (Locked Pronunciations Auto-Applied)</span>
+              <span id="vs-word-count" style="color:var(--muted);">0 words</span>
+            </label>
+            <textarea id="vs-script" class="vs-textarea"></textarea>
+          </div>
+
+          <div class="vs-actions">
+            <button type="button" id="vs-recreate-btn" class="vs-btn-main">🎬 Recreate Video With New Voice</button>
+            <button type="button" id="vs-copy-order-btn" class="vs-btn-sec">📋 Copy Render Spec</button>
+          </div>
+
+          <details class="vs-settings" id="vs-settings-box">
+            <summary>⚙ Live Recreation Engine Settings (Local Server or ElevenLabs Session Key)</summary>
+            <div class="vs-settings-body">
+              <p class="vs-help">
+                <strong>Fastest (Master H.264 MP4):</strong> Run <code>npm run remake:server</code> locally (auto-detected at <code>http://localhost:4199</code>), or paste a hosted Remake Studio URL below.<br/>
+                <strong>Pure Browser Mode (No Server Needed):</strong> Paste an ElevenLabs API key (kept only in this browser tab's <code>sessionStorage</code>) to synthesize <code>eleven_v4</code> voiceover live, mix it over the encrypted studio music bed in-browser, preview immediately, and export video + MP3.
+              </p>
+              <div class="vs-row-2">
+                <div>
+                  <label class="vs-label" for="vs-api-url"><span>Remake Server URL</span></label>
+                  <input id="vs-api-url" class="vs-input" type="text" placeholder="http://localhost:4199" />
+                </div>
+                <div>
+                  <label class="vs-label" for="vs-xi-key"><span>ElevenLabs Key (Session Only)</span></label>
+                  <input id="vs-xi-key" class="vs-input" type="password" placeholder="sk_... (optional browser mode)" />
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" id="vs-save-engine-btn" class="vs-btn-sec">Save &amp; Check Engine</button>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="vs-stage">
+          <div class="vs-stage-video-wrap" id="vs-stage-wrap">
+            <img id="vs-stage-poster" alt="Selected cut preview" />
+          </div>
+          <div class="vs-stage-meta">
+            <div class="vs-log" id="vs-log">Select any voice above and click <strong>Recreate Video With New Voice</strong> to generate a live :15 or :30 preview with studio music ducking.</div>
+            <div class="vs-actions" style="margin-top:0;">
+              <button type="button" id="vs-play-mix-btn" class="vs-btn-main" style="display:none;">▶ Play Recreated Cut</button>
+              <button type="button" id="vs-dl-video-btn" class="vs-btn-sec" style="display:none;">⬇ Download Recreated Video</button>
+              <button type="button" id="vs-dl-vo-btn" class="vs-btn-sec" style="display:none;">⬇ Download VO MP3</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  
   </section>
 
   <script>
@@ -206,6 +462,7 @@
         document.getElementById("hub-sub").textContent = manifest.subtitle + " • Updated " + manifest.updatedAt;
         renderFilters();
         renderGrid();
+        if (manifest.voiceStudio) initVoiceStudio(manifest.voiceStudio, loadBlob);
       } catch (err) {
         errEl.textContent = "Incorrect password. Please try again.";
         sessionStorage.removeItem("landscape_hub_pw_v2");
@@ -287,7 +544,10 @@
             <p class="card-desc">${v.description}</p>
             <div class="card-footer">
               <span class="specs">${v.specs}</span>
-              <button class="dl-btn" id="dl-${v.id}">Download MP4</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="recreate-card-btn" id="rec-${v.id}">🎙 Swap Voice / Recreate</button>
+                <button class="dl-btn" id="dl-${v.id}">Download MP4</button>
+              </div>
             </div>
           </div>
         `;
@@ -313,6 +573,10 @@
           box.appendChild(vid);
         };
 
+        document.getElementById("rec-" + v.id).onclick = () => {
+          vsOpenForVideo(v.brandId, v.duration, v.aspect);
+        };
+
         document.getElementById("dl-" + v.id).onclick = async (e) => {
           const btn = e.target;
           btn.textContent = "Preparing…";
@@ -327,6 +591,592 @@
         };
       });
     }
+
+
+    // ── Voice Auditions & Live Video Remake Studio ──
+    const vs = {
+      studio: null,
+      loadBlobFn: null,
+      brandId: null,
+      duration: ":15",
+      aspect: "16:9",
+      voiceId: null,
+      activeAudio: null,
+      activeSlug: null,
+      serverOnline: false,
+      serverUrl: localStorage.getItem("remake_server_url_v1") || "http://localhost:4199",
+      xiKey: sessionStorage.getItem("remake_xi_key_v1") || "",
+      recreatedMasterUrl: null,
+      recreatedFilename: null,
+      recreatedVoUrl: null,
+      recreatedVoBuf: null,
+      recreatedMusicBuf: null,
+      recreatedSourceVideoUrl: null,
+      activeMixCleanup: null,
+    };
+
+    function vsNormalizeSpeech(text) {
+      return String(text || "")
+        .replace(/\bDrs\.\s*/g, "Doctors ")
+        .replace(/\bDr\.\s*/g, "Doctor ")
+        .replace(/\bmed\s*spa\b/gi, "medical spa")
+        .replace(/\bSkin\s+Klinic\b/gi, "Skin Clinic")
+        .replace(/\binspireaesthetics\.com\b/gi, "Inspire Aesthetics dot com")
+        .replace(/\bmariettaplasticsurgery\.com\b/gi, "Marietta Plastic Surgery dot com")
+        .replace(/\bpschr\.com\b/gi, "P S C H R dot com")
+        .replace(/\bshapiroplasticsurgery\.com\b/gi, "Shapiro Plastic Surgery dot com")
+        .replace(/\bgarramone\.com\b/gi, "Garra-moan dot com")
+        .replace(/\bGarramone\b/gi, "Garra-moan")
+        .replace(/\bkamravaaesthetics\.com\b/gi, "Come-rah-vah Aesthetics dot com")
+        .replace(/\bKamrava\b/gi, "Come-rah-vah")
+        .replace(/\bdranthonybared\.com\b/gi, "Doctor Anthony Baird dot com")
+        .replace(/\bBared\b/gi, "Baird")
+        .replace(/\bdrjeffreyepstein\.com\b/gi, "Doctor Jeffrey Epstein dot com")
+        .replace(/\bFUE\b/g, "eff-you-ee")
+        .replace(/\bFUT\b/g, "eff-you-tee")
+        .replace(/\bmillardplasticsurgery\.com\b/gi, "Millaard Plastic Surgery dot com")
+        .replace(/\bMillard\b/gi, "Millaard")
+        .replace(/\bVASER\b/g, "Vayzer")
+        .replace(/\bdrbocaraton\.com\b/gi, "Doctor Boca Ra-tahn dot com")
+        .replace(/\bBoca Raton\b/gi, "Boca Ra-tahn")
+        .replace(/\bMosca\b/gi, "Moss-ka")
+        .replace(/\bBoschini\b/gi, "Bos-kee-nee")
+        .replace(/\btheairconditioningspecialist\.com\b/gi, "the air conditioning specialist dot com")
+        .replace(/\bdthvac\.com\b/gi, "D T H V A C dot com")
+        .replace(/\bjakesac\.com\b/gi, "Jake's A C dot com")
+        .replace(/\bmchalelandscape\.com\b/gi, "McHale Landscape dot com")
+        .replace(/\bsurroundslandscaping\.com\b/gi, "Surrounds Landscaping dot com")
+        .replace(/\bHVAC\b/g, "H-V-A-C")
+        .replace(/\bA\/C\b/g, "A-C")
+        .replace(/\b24\/7\b/g, "24-7")
+        .replace(/\.com\b/gi, " dot com")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function vsLog(html, cls = "") {
+      const el = document.getElementById("vs-log");
+      if (!el) return;
+      el.className = "vs-log" + (cls ? " " + cls : "");
+      el.innerHTML = html;
+    }
+
+    async function vsCheckEngine() {
+      const pill = document.getElementById("vs-engine-pill");
+      const lbl = document.getElementById("vs-engine-label");
+      if (!pill || !lbl) return;
+      vs.serverOnline = false;
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 1600);
+        const res = await fetch(vs.serverUrl.replace(/\/+$/, "") + "/health", { signal: ctrl.signal });
+        clearTimeout(t);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.ok) {
+            vs.serverOnline = true;
+            pill.className = "vs-status-pill live";
+            lbl.textContent = "Master Remake Server Live (H.264 MP4)";
+            return;
+          }
+        }
+      } catch {}
+      if (vs.xiKey) {
+        pill.className = "vs-status-pill live";
+        lbl.textContent = "Browser Live Studio Ready (ElevenLabs v4)";
+      } else {
+        pill.className = "vs-status-pill";
+        lbl.textContent = "Auditions Ready • Configure Engine for Live Render";
+      }
+    }
+
+    function vsSwitchView(viewName) {
+      const mainVideos = document.getElementById("videos-main-view");
+      const studioView = document.getElementById("voice-studio-view");
+      const tabV = document.getElementById("nav-videos-btn");
+      const tabS = document.getElementById("nav-studio-btn");
+      if (viewName === "studio") {
+        if (mainVideos) mainVideos.style.display = "none";
+        if (studioView) studioView.style.display = "block";
+        if (tabV) tabV.classList.remove("active");
+        if (tabS) tabS.classList.add("active");
+        vsCheckEngine();
+      } else {
+        if (mainVideos) mainVideos.style.display = "block";
+        if (studioView) studioView.style.display = "none";
+        if (tabV) tabV.classList.add("active");
+        if (tabS) tabS.classList.remove("active");
+      }
+    }
+
+    function vsStopAudition() {
+      if (vs.activeAudio) {
+        vs.activeAudio.pause();
+        vs.activeAudio = null;
+      }
+      if (vs.activeSlug) {
+        const oldBtn = document.getElementById("aud-play-" + vs.activeSlug);
+        if (oldBtn) oldBtn.textContent = "▶";
+        vs.activeSlug = null;
+      }
+    }
+
+    async function vsToggleAudition(aud) {
+      const btn = document.getElementById("aud-play-" + aud.slug);
+      const fill = document.getElementById("aud-fill-" + aud.slug);
+      const tm = document.getElementById("aud-time-" + aud.slug);
+      if (vs.activeSlug === aud.slug && vs.activeAudio) {
+        if (vs.activeAudio.paused) {
+          vs.activeAudio.play();
+          if (btn) btn.textContent = "⏸";
+        } else {
+          vs.activeAudio.pause();
+          if (btn) btn.textContent = "▶";
+        }
+        return;
+      }
+      vsStopAudition();
+      if (btn) btn.textContent = "…";
+      const url = await vs.loadBlobFn(aud.audioFile, "audio/mpeg");
+      const audio = new Audio(url);
+      vs.activeAudio = audio;
+      vs.activeSlug = aud.slug;
+      audio.ontimeupdate = () => {
+        if (audio.duration && fill) fill.style.width = ((audio.currentTime / audio.duration) * 100).toFixed(1) + "%";
+        if (tm) tm.textContent = Math.floor(audio.currentTime) + "s";
+      };
+      audio.onended = () => {
+        if (btn) btn.textContent = "▶";
+        if (fill) fill.style.width = "0%";
+        if (tm) tm.textContent = "0s";
+        vs.activeSlug = null;
+      };
+      await audio.play();
+      if (btn) btn.textContent = "⏸";
+    }
+
+    function vsUpdateWordCount() {
+      const ta = document.getElementById("vs-script");
+      const wc = document.getElementById("vs-word-count");
+      if (!ta || !wc) return;
+      const count = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+      const target = vs.duration === ":30" ? "65–75" : "30–35";
+      wc.textContent = count + " words (target " + target + ")";
+    }
+
+    function vsCurrentBrand() {
+      return vs.studio.brands.find((b) => b.id === vs.brandId) || vs.studio.brands[0];
+    }
+
+    function vsCurrentCut() {
+      const b = vsCurrentBrand();
+      return b.cuts[vs.duration + "|" + vs.aspect] || Object.values(b.cuts).find(Boolean);
+    }
+
+    function vsStopMixPlayback() {
+      if (vs.activeMixCleanup) {
+        vs.activeMixCleanup();
+        vs.activeMixCleanup = null;
+      }
+    }
+
+    async function vsRefreshStage(resetScript = true) {
+      vsStopMixPlayback();
+      const b = vsCurrentBrand();
+      const cut = vsCurrentCut();
+      if (resetScript) {
+        const ta = document.getElementById("vs-script");
+        if (ta) ta.value = (b.scripts && b.scripts[vs.duration]) || "";
+        vsUpdateWordCount();
+      }
+      const wrap = document.getElementById("vs-stage-wrap");
+      if (wrap) {
+        wrap.className = "vs-stage-video-wrap" + (vs.aspect === "9:16" ? " vertical" : "");
+        wrap.innerHTML = '<img id="vs-stage-poster" alt="Selected cut preview" />';
+      }
+      if (cut && cut.posterFile) {
+        const pUrl = await vs.loadBlobFn(cut.posterFile, "image/jpeg");
+        const img = document.getElementById("vs-stage-poster");
+        if (img) img.src = pUrl;
+      }
+      document.getElementById("vs-play-mix-btn").style.display = "none";
+      document.getElementById("vs-dl-video-btn").style.display = "none";
+      document.getElementById("vs-dl-vo-btn").style.display = "none";
+      const note = !b.hasNative30 && vs.duration === ":30"
+        ? " (Using extended :30 script + :30 studio music bed adapted from the :15 visual cut)"
+        : "";
+      vsLog("Ready: <strong>" + b.name + "</strong> • " + vs.duration + " (" + vs.aspect + ")" + note + ".");
+    }
+
+    function vsSelectVoice(voiceId) {
+      vs.voiceId = voiceId;
+      const sel = document.getElementById("vs-voice");
+      if (sel) sel.value = voiceId;
+      document.querySelectorAll(".aud-card").forEach((c) => {
+        c.classList.toggle("selected", c.dataset.voiceId === voiceId);
+      });
+    }
+
+    function vsOpenForVideo(brandId, duration, aspect) {
+      vs.brandId = brandId;
+      vs.duration = duration === ":30" ? ":30" : ":15";
+      vs.aspect = aspect === "9:16" ? "9:16" : "16:9";
+      const bSel = document.getElementById("vs-brand");
+      if (bSel) bSel.value = vs.brandId;
+      document.getElementById("vs-len-15").classList.toggle("active", vs.duration === ":15");
+      document.getElementById("vs-len-30").classList.toggle("active", vs.duration === ":30");
+      document.getElementById("vs-asp-169").classList.toggle("active", vs.aspect === "16:9");
+      document.getElementById("vs-asp-916").classList.toggle("active", vs.aspect === "9:16");
+      vsSwitchView("studio");
+      vsRefreshStage(true);
+      const anchor = document.getElementById("vs-remake-anchor");
+      if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    async function vsPlayBrowserMix(recordAndDownload = false) {
+      vsStopMixPlayback();
+      const wrap = document.getElementById("vs-stage-wrap");
+      const targetSec = vs.duration === ":30" ? 30 : 15;
+      wrap.innerHTML = "";
+      const vid = document.createElement("video");
+      vid.src = vs.recreatedSourceVideoUrl;
+      vid.muted = true;
+      vid.playsInline = true;
+      vid.controls = !recordAndDownload;
+      vid.loop = true;
+      wrap.appendChild(vid);
+      await new Promise((res) => { vid.onloadedmetadata = res; });
+
+      const actx = new (window.AudioContext || window.webkitAudioContext)();
+      const voSrc = actx.createBufferSource();
+      voSrc.buffer = vs.recreatedVoBuf;
+      const voGain = actx.createGain();
+      voGain.gain.value = 1.0;
+
+      const musSrc = actx.createBufferSource();
+      musSrc.buffer = vs.recreatedMusicBuf;
+      musSrc.loop = true;
+      const musGain = actx.createGain();
+      const now = actx.currentTime;
+      // Broadcast music envelope: intro swell -> ducked under VO -> outro swell -> fade
+      musGain.gain.setValueAtTime(0.01, now);
+      musGain.gain.linearRampToValueAtTime(0.32, now + 0.35);
+      musGain.gain.linearRampToValueAtTime(0.18, now + 0.8);
+      musGain.gain.setValueAtTime(0.18, now + Math.max(1, targetSec - 2.0));
+      musGain.gain.linearRampToValueAtTime(0.30, now + Math.max(1.2, targetSec - 1.2));
+      musGain.gain.linearRampToValueAtTime(0.001, now + targetSec);
+
+      voSrc.connect(voGain);
+      musSrc.connect(musGain);
+      voGain.connect(actx.destination);
+      musGain.connect(actx.destination);
+
+      let rec = null;
+      let rafId = null;
+      let stopTimer = null;
+
+      if (recordAndDownload) {
+        const dest = actx.createMediaStreamDestination();
+        voGain.connect(dest);
+        musGain.connect(dest);
+        const canvas = document.createElement("canvas");
+        canvas.width = vid.videoWidth || (vs.aspect === "9:16" ? 1080 : 1920);
+        canvas.height = vid.videoHeight || (vs.aspect === "9:16" ? 1920 : 1080);
+        const ctx2d = canvas.getContext("2d");
+        const draw = () => {
+          ctx2d.drawImage(vid, 0, 0, canvas.width, canvas.height);
+          rafId = requestAnimationFrame(draw);
+        };
+        draw();
+        const combined = new MediaStream([
+          ...canvas.captureStream(30).getVideoTracks(),
+          ...dest.stream.getAudioTracks(),
+        ]);
+        const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")
+          ? "video/webm;codecs=vp9,opus"
+          : "video/webm";
+        rec = new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 5000000 });
+        const chunks = [];
+        rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+        rec.onstop = () => {
+          const blob = new Blob(chunks, { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = vs.recreatedFilename.replace(/\.mp4$/, ".webm");
+          a.click();
+          vsLog("✅ Downloaded recreated video (<strong>" + a.download + "</strong>)!", "ok");
+        };
+        rec.start();
+        vsLog("⏺ Exporting recreated " + targetSec + "s video in real time… please keep tab active for " + targetSec + "s.");
+      }
+
+      // Adjust playback rate smoothly if adapting :15 visual to :30 (or vice versa)
+      if (vid.duration && Math.abs(vid.duration - targetSec) > 1.5) {
+        vid.playbackRate = Math.max(0.5, Math.min(2.0, vid.duration / targetSec));
+      }
+      vid.currentTime = 0;
+      await vid.play();
+      voSrc.start(now + 0.18);
+      musSrc.start(now);
+      musSrc.stop(now + targetSec + 0.05);
+
+      const cleanup = () => {
+        if (stopTimer) clearTimeout(stopTimer);
+        if (rafId) cancelAnimationFrame(rafId);
+        try { if (rec && rec.state === "recording") rec.stop(); } catch {}
+        try { vid.pause(); } catch {}
+        try { voSrc.stop(); } catch {}
+        try { musSrc.stop(); } catch {}
+        try { actx.close(); } catch {}
+      };
+      vs.activeMixCleanup = cleanup;
+      stopTimer = setTimeout(() => {
+        cleanup();
+        vs.activeMixCleanup = null;
+      }, targetSec * 1000 + 250);
+    }
+
+    async function vsRunRecreate() {
+      const btn = document.getElementById("vs-recreate-btn");
+      const b = vsCurrentBrand();
+      const cut = vsCurrentCut();
+      const voice = vs.studio.auditions.find((a) => a.id === vs.voiceId) || vs.studio.auditions[0];
+      const script = (document.getElementById("vs-script").value || "").trim();
+      if (!script) { vsLog("Please enter a voiceover script first.", "err"); return; }
+      if (!cut) { vsLog("No base video found for this brand.", "err"); return; }
+
+      btn.disabled = true;
+      btn.textContent = "Synthesizing & Mixing…";
+      vsStopAudition();
+      vsStopMixPlayback();
+
+      const targetSec = vs.duration === ":30" ? 30 : 15;
+      const cleanName = b.id + "-" + targetSec + "s-" + vs.aspect.replace(":", "x") + "-" + voice.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".mp4";
+      vs.recreatedFilename = cleanName;
+
+      try {
+        // Path A: Connected Master Remake Server (real H.264 MP4!)
+        await vsCheckEngine();
+        if (vs.serverOnline) {
+          vsLog("🎙 Generating <strong>" + voice.name + "</strong> (eleven_v4) + broadcast music mix on Master Remake Server…");
+          const res = await fetch(vs.serverUrl.replace(/\/+$/, "") + "/api/recreate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              portal: vs.studio.portalId,
+              projectId: cut.projectId,
+              duration: vs.duration,
+              aspect: vs.aspect,
+              voiceId: voice.id,
+              voiceName: voice.name,
+              script,
+            }),
+          });
+          if (!res.ok) throw new Error(await res.text());
+          const mp4Blob = await res.blob();
+          if (vs.recreatedMasterUrl) URL.revokeObjectURL(vs.recreatedMasterUrl);
+          vs.recreatedMasterUrl = URL.createObjectURL(mp4Blob);
+          const wrap = document.getElementById("vs-stage-wrap");
+          wrap.innerHTML = "";
+          const vid = document.createElement("video");
+          vid.src = vs.recreatedMasterUrl;
+          vid.controls = true;
+          vid.autoplay = true;
+          vid.playsInline = true;
+          wrap.appendChild(vid);
+
+          document.getElementById("vs-play-mix-btn").style.display = "none";
+          document.getElementById("vs-dl-vo-btn").style.display = "none";
+          const dlBtn = document.getElementById("vs-dl-video-btn");
+          dlBtn.style.display = "inline-block";
+          dlBtn.textContent = "⬇ Download Master MP4";
+          dlBtn.onclick = () => {
+            const a = document.createElement("a");
+            a.href = vs.recreatedMasterUrl;
+            a.download = cleanName;
+            a.click();
+          };
+          vsLog("✅ Master H.264 MP4 recreated with <strong>" + voice.name + "</strong> (" + vs.duration + " • " + vs.aspect + ")! Ready to play &amp; download.", "ok");
+          return;
+        }
+
+        // Path B: Pure In-Browser Live Recreation using Session ElevenLabs Key
+        if (vs.xiKey) {
+          vsLog("🎙 Synthesizing <strong>" + voice.name + "</strong> (eleven_v4) directly in browser &amp; decrypting studio music bed…");
+          const speech = vsNormalizeSpeech(script);
+          const speed = targetSec === 15 ? 1.12 : 1.05;
+          const ttsRes = await fetch("https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(voice.id) + "?output_format=mp3_44100_128", {
+            method: "POST",
+            headers: { "xi-api-key": vs.xiKey, "Content-Type": "application/json" },
+            body: JSON.stringify({
+              text: speech,
+              model_id: "eleven_v4",
+              voice_settings: { stability: 0.42, similarity_boost: 0.78, style: 0.35, use_speaker_boost: true, speed },
+            }),
+          });
+          if (!ttsRes.ok) throw new Error("ElevenLabs returned " + ttsRes.status + ": " + (await ttsRes.text()));
+          const voArr = await ttsRes.arrayBuffer();
+          if (vs.recreatedVoUrl) URL.revokeObjectURL(vs.recreatedVoUrl);
+          vs.recreatedVoUrl = URL.createObjectURL(new Blob([voArr], { type: "audio/mpeg" }));
+
+          const musicUrl = await vs.loadBlobFn(vs.studio.musicFiles[vs.duration], "audio/mpeg");
+          const musArr = await (await fetch(musicUrl)).arrayBuffer();
+          vs.recreatedSourceVideoUrl = await vs.loadBlobFn(cut.videoFile, "video/mp4");
+
+          const tmpCtx = new (window.AudioContext || window.webkitAudioContext)();
+          vs.recreatedVoBuf = await tmpCtx.decodeAudioData(voArr.slice(0));
+          vs.recreatedMusicBuf = await tmpCtx.decodeAudioData(musArr.slice(0));
+          await tmpCtx.close();
+
+          const playBtn = document.getElementById("vs-play-mix-btn");
+          const dlVidBtn = document.getElementById("vs-dl-video-btn");
+          const dlVoBtn = document.getElementById("vs-dl-vo-btn");
+          playBtn.style.display = "inline-block";
+          dlVidBtn.style.display = "inline-block";
+          dlVoBtn.style.display = "inline-block";
+          dlVidBtn.textContent = "⬇ Export Recreated Video";
+          playBtn.onclick = () => vsPlayBrowserMix(false);
+          dlVidBtn.onclick = () => vsPlayBrowserMix(true);
+          dlVoBtn.onclick = () => {
+            const a = document.createElement("a");
+            a.href = vs.recreatedVoUrl;
+            a.download = cleanName.replace(/\.mp4$/, "-vo.mp3");
+            a.click();
+          };
+          vsLog("✅ Live recreation ready with <strong>" + voice.name + "</strong> (" + vs.duration + " • " + vs.aspect + ")! Playing with studio music ducking now…", "ok");
+          await vsPlayBrowserMix(false);
+          return;
+        }
+
+        // Path C: Engine not configured yet — guide user cleanly & open settings
+        document.getElementById("vs-settings-box").open = true;
+        vsLog(
+          "To recreate live right here: either start <code>npm run remake:server</code> locally (for instant Master H.264 MP4) OR paste a session-only ElevenLabs key in <strong>Engine Settings</strong> below — or click <strong>Copy Render Spec</strong> to request a published master cut.",
+          "err"
+        );
+      } catch (err) {
+        vsLog("Error recreating cut: " + (err && err.message ? err.message : String(err)), "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🎬 Recreate Video With New Voice";
+      }
+    }
+
+    function initVoiceStudio(studioData, loadBlobFn) {
+      vs.studio = studioData;
+      vs.loadBlobFn = loadBlobFn;
+      vs.brandId = studioData.brands[0].id;
+      vs.voiceId = studioData.auditions[0].id;
+
+      // Render 10 audition cards
+      const grid = document.getElementById("vs-audition-grid");
+      grid.innerHTML = "";
+      studioData.auditions.forEach((aud) => {
+        const card = document.createElement("div");
+        card.className = "aud-card" + (aud.id === vs.voiceId ? " selected" : "");
+        card.dataset.voiceId = aud.id;
+        card.innerHTML =
+          '<div class="aud-top">' +
+            '<h3 class="aud-name">' + aud.name + '</h3>' +
+            '<span class="aud-tag">' + aud.tag + '</span>' +
+          '</div>' +
+          '<p class="aud-note">' + aud.note + '</p>' +
+          '<div class="aud-player">' +
+            '<button type="button" class="aud-play-btn" id="aud-play-' + aud.slug + '">▶</button>' +
+            '<div class="aud-bar-wrap"><div class="aud-bar-fill" id="aud-fill-' + aud.slug + '"></div></div>' +
+            '<span class="aud-time" id="aud-time-' + aud.slug + '">0s</span>' +
+          '</div>' +
+          '<button type="button" class="aud-use-btn">Recreate Video With ' + aud.name + ' →</button>';
+        card.querySelector(".aud-play-btn").onclick = () => vsToggleAudition(aud);
+        card.querySelector(".aud-use-btn").onclick = () => {
+          vsSelectVoice(aud.id);
+          document.getElementById("vs-remake-anchor").scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+        grid.appendChild(card);
+      });
+
+      // Populate Brand & Voice selects
+      const bSel = document.getElementById("vs-brand");
+      bSel.innerHTML = studioData.brands.map((b) => '<option value="' + b.id + '">' + b.name + '</option>').join("");
+      bSel.onchange = () => { vs.brandId = bSel.value; vsRefreshStage(true); };
+
+      const vSel = document.getElementById("vs-voice");
+      vSel.innerHTML = studioData.auditions.map((a) => '<option value="' + a.id + '">' + a.name + ' — ' + a.tag + '</option>').join("");
+      vSel.onchange = () => vsSelectVoice(vSel.value);
+
+      document.getElementById("vs-quick-audition").onclick = () => {
+        const aud = studioData.auditions.find((a) => a.id === vs.voiceId);
+        if (aud) vsToggleAudition(aud);
+      };
+
+      document.getElementById("vs-len-15").onclick = () => {
+        vs.duration = ":15";
+        document.getElementById("vs-len-15").classList.add("active");
+        document.getElementById("vs-len-30").classList.remove("active");
+        vsRefreshStage(true);
+      };
+      document.getElementById("vs-len-30").onclick = () => {
+        vs.duration = ":30";
+        document.getElementById("vs-len-30").classList.add("active");
+        document.getElementById("vs-len-15").classList.remove("active");
+        vsRefreshStage(true);
+      };
+      document.getElementById("vs-asp-169").onclick = () => {
+        vs.aspect = "16:9";
+        document.getElementById("vs-asp-169").classList.add("active");
+        document.getElementById("vs-asp-916").classList.remove("active");
+        vsRefreshStage(false);
+      };
+      document.getElementById("vs-asp-916").onclick = () => {
+        vs.aspect = "9:16";
+        document.getElementById("vs-asp-916").classList.add("active");
+        document.getElementById("vs-asp-169").classList.remove("active");
+        vsRefreshStage(false);
+      };
+
+      document.getElementById("vs-script").addEventListener("input", vsUpdateWordCount);
+      document.getElementById("vs-recreate-btn").onclick = vsRunRecreate;
+
+      document.getElementById("vs-copy-order-btn").onclick = async () => {
+        const b = vsCurrentBrand();
+        const voice = studioData.auditions.find((a) => a.id === vs.voiceId);
+        const spec = [
+          "VIDEO REMAKE REQUEST",
+          "Portal: " + studioData.portalId.toUpperCase(),
+          "Brand: " + b.name,
+          "Length: " + vs.duration,
+          "Format: " + vs.aspect,
+          "New Voice: " + voice.name + " (" + voice.id + ")",
+          "Script: " + document.getElementById("vs-script").value.trim(),
+        ].join("\n");
+        try {
+          await navigator.clipboard.writeText(spec);
+          vsLog("✅ Copied remake spec for <strong>" + b.name + " (" + vs.duration + " • " + voice.name + ")</strong> to clipboard!", "ok");
+        } catch {
+          prompt("Copy remake request:", spec);
+        }
+      };
+
+      document.getElementById("vs-api-url").value = vs.serverUrl;
+      document.getElementById("vs-xi-key").value = vs.xiKey;
+      document.getElementById("vs-save-engine-btn").onclick = async () => {
+        vs.serverUrl = (document.getElementById("vs-api-url").value || "http://localhost:4199").trim();
+        vs.xiKey = (document.getElementById("vs-xi-key").value || "").trim();
+        localStorage.setItem("remake_server_url_v1", vs.serverUrl);
+        if (vs.xiKey) sessionStorage.setItem("remake_xi_key_v1", vs.xiKey);
+        else sessionStorage.removeItem("remake_xi_key_v1");
+        await vsCheckEngine();
+        vsLog(vs.serverOnline ? "✅ Connected to Master Remake Server!" : (vs.xiKey ? "✅ Session ElevenLabs key saved — ready for live browser recreation!" : "Saved settings."), "ok");
+      };
+
+      document.getElementById("nav-videos-btn").onclick = () => vsSwitchView("videos");
+      document.getElementById("nav-studio-btn").onclick = () => vsSwitchView("studio");
+
+      vsRefreshStage(true);
+      vsCheckEngine();
+    }
+  
 
     const saved = sessionStorage.getItem("landscape_hub_pw_v2");
     if (saved) unlock(saved);
