@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Landscape Architecture — Video Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c140c;
+      --surface: #142014;
+      --surface-alt: #1c2c1c;
+      --primary: #d9a75b;
+      --accent: #6bb08f;
+      --text: #f7f4ec;
+      --muted: #c9c4b4;
+      --border: rgba(217, 167, 91, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #1a291a 0%, var(--bg) 62%);
+      color: var(--text);
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #gate { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .gate-card {
+      width: 100%; max-width: 440px; background: rgba(20, 32, 20, 0.94);
+      border: 1px solid var(--border); border-radius: 14px; padding: 44px 36px; text-align: center;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
+    }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--primary); margin-bottom: 12px; }
+    .gate-title { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: 34px; font-weight: 700; line-height: 1.12; }
+    .gate-title span { color: var(--primary); font-style: italic; }
+    .rule { width: 64px; height: 3px; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--accent)); margin: 20px auto; }
+    .gate-sub { margin: 0 0 26px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+    .input-wrap { position: relative; margin-bottom: 16px; }
+    input[type="password"], input[type="text"] {
+      width: 100%; padding: 14px 52px 14px 16px; background: #0c140c;
+      border: 1px solid rgba(217, 167, 91, 0.35); border-radius: 8px; color: var(--text);
+      font-family: inherit; font-size: 15px; outline: none;
+    }
+    input:focus { border-color: var(--primary); }
+    .toggle-vis {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: var(--muted); cursor: pointer;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .btn-primary {
+      width: 100%; padding: 14px 24px; background: var(--primary); color: #0c140c;
+      border: none; border-radius: 8px; font-family: inherit;
+      font-size: 12px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .error-msg { min-height: 20px; margin-top: 12px; font-size: 12px; color: #ff8c86; }
+    #app { display: none; padding-bottom: 84px; }
+    header {
+      border-bottom: 1px solid var(--border); background: rgba(12, 20, 12, 0.92);
+      backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 20;
+    }
+    .header-inner {
+      max-width: 1320px; margin: 0 auto; padding: 18px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand-block h1 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: 26px; font-weight: 700; }
+    .brand-block span { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--primary); margin-top: 4px; }
+    .btn-ghost {
+      background: transparent; border: 1px solid var(--border); border-radius: 6px; color: var(--muted);
+      padding: 8px 16px; font-family: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--primary); color: var(--text); }
+    .main { max-width: 1320px; margin: 0 auto; padding: 32px 28px 0; }
+    .filter-bar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px; }
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .filter-label { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+    .filter-btn {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: var(--muted);
+      padding: 8px 16px; font-family: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--primary); border-color: var(--primary); color: #0c140c; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(480px, 1fr)); gap: 28px; }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .header-inner, .main { padding-left: 16px; padding-right: 16px; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; }
+    .media-box { position: relative; aspect-ratio: 16 / 9; background: #070d07; overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .media-box.vertical { aspect-ratio: auto; height: 460px; background: radial-gradient(circle at 50% 50%, #192919 0%, #070d07 100%); }
+    .media-box img, .media-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media-box.vertical img, .media-box.vertical video { width: auto; height: 100%; max-width: 100%; object-fit: contain; }
+    .play-overlay {
+      position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,20,12,0.12) 0%, rgba(12,20,12,0.52) 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    }
+    .play-circle {
+      width: 66px; height: 66px; border-radius: 50%; background: rgba(12, 20, 12, 0.85);
+      border: 2px solid var(--primary); display: flex; align-items: center; justify-content: center;
+    }
+    .play-triangle { width: 0; height: 0; margin-left: 5px; border-style: solid; border-width: 11px 0 11px 20px; border-color: transparent transparent transparent var(--primary); }
+    .play-label { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text); text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+    .card-body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .meta-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .badge { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; background: var(--surface-alt); color: var(--primary); border: 1px solid var(--border); }
+    .badge.vert { color: #a7f3d0; border-color: rgba(107, 176, 143, 0.45); }
+    .card-title { margin: 2px 0 0; font-family: "Playfair Display", Georgia, serif; font-size: 22px; font-weight: 700; line-height: 1.25; }
+    .card-loc { font-size: 12px; color: var(--primary); font-weight: 600; }
+    .card-desc { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); flex: 1; }
+    .card-footer { margin-top: 8px; padding-top: 14px; border-top: 1px solid rgba(217, 167, 91, 0.16); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .specs { font-size: 11px; color: var(--muted); }
+    .dl-btn {
+      background: transparent; border: 1px solid var(--primary); border-radius: 6px; color: var(--primary);
+      padding: 7px 14px; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+    }
+    .dl-btn:hover { background: var(--primary); color: #0c140c; }
+  </style>
+</head>
+<body>
+  <section id="gate">
+    <div class="gate-card">
+      <div class="eyebrow">McHale &amp; Surrounds • Private Screening</div>
+      <h1 class="gate-title">Landscape <span>Video Hub</span></h1>
+      <div class="rule"></div>
+      <p class="gate-sub">Enter the screening password to decrypt and stream the McHale Landscape Design &amp; Surrounds Landscaping cuts.</p>
+      <form id="unlock-form">
+        <div class="input-wrap">
+          <input id="pw" type="password" autocomplete="current-password" placeholder="Password" required />
+          <button type="button" class="toggle-vis" id="toggle-vis">Show</button>
+        </div>
+        <button class="btn-primary" id="unlock-btn" type="submit">Unlock Hub</button>
+        <div class="error-msg" id="error-msg"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="app">
+    <header>
+      <div class="header-inner">
+        <div class="brand-block">
+          <h1 id="hub-title">Landscape Architecture — Video Hub</h1>
+          <span id="hub-sub"></span>
+        </div>
+        <button class="btn-ghost" id="lock-btn">Lock Hub</button>
+      </div>
+    </header>
+    <main class="main">
+      <div class="filter-bar">
+        <div class="filters" id="brand-filters"></div>
+        <div class="filters" id="aspect-filters"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </main>
+  </section>
+
+  <script>
+    const state = { key: null, manifest: null, brand: "all", aspect: "all", blobUrls: new Map() };
+    const gate = document.getElementById("gate");
+    const app = document.getElementById("app");
+    const pwInput = document.getElementById("pw");
+    const errEl = document.getElementById("error-msg");
+    const unlockBtn = document.getElementById("unlock-btn");
+
+    document.getElementById("toggle-vis").addEventListener("click", (e) => {
+      const show = pwInput.type === "password";
+      pwInput.type = show ? "text" : "password";
+      e.target.textContent = show ? "Hide" : "Show";
+    });
+
+    async function deriveKey(password, saltB64, iterations) {
+      const salt = Uint8Array.from(atob(saltB64), (c) => c.charCodeAt(0));
+      const baseKey = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+      return crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt, iterations, hash: "SHA-256" },
+        baseKey,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+    }
+
+    async function decryptUrl(url, key) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Failed to fetch " + url);
+      const buf = new Uint8Array(await res.arrayBuffer());
+      const iv = buf.slice(0, 12);
+      const data = buf.slice(12);
+      return await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, data);
+    }
+
+    async function unlock(password) {
+      errEl.textContent = "";
+      unlockBtn.disabled = true;
+      unlockBtn.textContent = "Decrypting…";
+      try {
+        const meta = await (await fetch("crypto.json")).json();
+        const key = await deriveKey(password, meta.salt, meta.iterations);
+        const plainBuf = await decryptUrl("enc/manifest.enc", key);
+        const manifest = JSON.parse(new TextDecoder().decode(plainBuf));
+        state.key = key;
+        state.manifest = manifest;
+        sessionStorage.setItem("landscape_hub_pw_v2", password);
+        gate.style.display = "none";
+        app.style.display = "block";
+        document.getElementById("hub-title").textContent = manifest.title;
+        document.getElementById("hub-sub").textContent = manifest.subtitle + " • Updated " + manifest.updatedAt;
+        renderFilters();
+        renderGrid();
+      } catch (err) {
+        errEl.textContent = "Incorrect password. Please try again.";
+        sessionStorage.removeItem("landscape_hub_pw_v2");
+      } finally {
+        unlockBtn.disabled = false;
+        unlockBtn.textContent = "Unlock Hub";
+      }
+    }
+
+    document.getElementById("unlock-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      unlock(pwInput.value);
+    });
+
+    document.getElementById("lock-btn").addEventListener("click", () => {
+      sessionStorage.removeItem("landscape_hub_pw_v2");
+      state.blobUrls.forEach((u) => URL.revokeObjectURL(u));
+      state.blobUrls.clear();
+      location.reload();
+    });
+
+    function renderFilters() {
+      const bf = document.getElementById("brand-filters");
+      bf.innerHTML = '<span class="filter-label">Firm</span>';
+      state.manifest.brands.forEach((b) => {
+        const btn = document.createElement("button");
+        btn.className = "filter-btn" + (state.brand === b.id ? " active" : "");
+        btn.textContent = b.label;
+        btn.onclick = () => { state.brand = b.id; renderFilters(); renderGrid(); };
+        bf.appendChild(btn);
+      });
+
+      const af = document.getElementById("aspect-filters");
+      af.innerHTML = '<span class="filter-label">Format</span>';
+      state.manifest.aspects.forEach((a) => {
+        const btn = document.createElement("button");
+        btn.className = "filter-btn" + (state.aspect === a.id ? " active" : "");
+        btn.textContent = a.label;
+        btn.onclick = () => { state.aspect = a.id; renderFilters(); renderGrid(); };
+        af.appendChild(btn);
+      });
+    }
+
+    async function loadBlob(file, mime) {
+      if (state.blobUrls.has(file)) return state.blobUrls.get(file);
+      const buf = await decryptUrl(file, state.key);
+      const url = URL.createObjectURL(new Blob([buf], { type: mime }));
+      state.blobUrls.set(file, url);
+      return url;
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+      const list = state.manifest.videos.filter((v) =>
+        (state.brand === "all" || v.brandId === state.brand) &&
+        (state.aspect === "all" || v.aspect === state.aspect)
+      );
+      list.forEach((v) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const isVert = v.aspect === "9:16";
+        card.innerHTML = `
+          <div class="media-box ${isVert ? "vertical" : ""}" id="box-${v.id}">
+            <img id="poster-${v.id}" alt="${v.title}" />
+            <div class="play-overlay" id="ov-${v.id}">
+              <div class="play-circle"><div class="play-triangle"></div></div>
+              <div class="play-label">Click to Decrypt &amp; Play (${v.sizeMb} MB)</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="badge">${v.duration}</span>
+              <span class="badge ${isVert ? "vert" : ""}">${v.aspect}</span>
+              <span class="badge">${v.phone}</span>
+            </div>
+            <h2 class="card-title">${v.title}</h2>
+            <div class="card-loc">${v.location} • ${v.website}</div>
+            <p class="card-desc">${v.description}</p>
+            <div class="card-footer">
+              <span class="specs">${v.specs}</span>
+              <button class="dl-btn" id="dl-${v.id}">Download MP4</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        loadBlob(v.posterFile, "image/jpeg").then((u) => {
+          const img = document.getElementById("poster-" + v.id);
+          if (img) img.src = u;
+        });
+
+        const box = document.getElementById("box-" + v.id);
+        box.onclick = async () => {
+          if (box.querySelector("video")) return;
+          const ov = document.getElementById("ov-" + v.id);
+          if (ov) ov.querySelector(".play-label").textContent = "Decrypting HD MP4…";
+          const videoUrl = await loadBlob(v.videoFile, "video/mp4");
+          box.innerHTML = "";
+          const vid = document.createElement("video");
+          vid.src = videoUrl;
+          vid.controls = true;
+          vid.autoplay = true;
+          vid.playsInline = true;
+          box.appendChild(vid);
+        };
+
+        document.getElementById("dl-" + v.id).onclick = async (e) => {
+          const btn = e.target;
+          btn.textContent = "Preparing…";
+          btn.disabled = true;
+          const url = await loadBlob(v.videoFile, "video/mp4");
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = v.downloadName;
+          a.click();
+          btn.textContent = "Download MP4";
+          btn.disabled = false;
+        };
+      });
+    }
+
+    const saved = sessionStorage.getItem("landscape_hub_pw_v2");
+    if (saved) unlock(saved);
+  </script>
+</body>
+</html>
