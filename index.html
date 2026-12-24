@@ -1214,5 +1214,88 @@
     const saved = sessionStorage.getItem("landscape_hub_pw_v2");
     if (saved) unlock(saved);
   </script>
+<script id="hhcp-usage-beacon">
+  (function () {
+    var WS = "landscape";
+    var ENDPOINT = "https://video.hhcpblog.com/api/beacon";
+    var unlocked = false;
+    var recentPlays = {};
+    function send(payload) {
+      try {
+        fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(Object.assign({ workspaceId: WS }, payload)),
+          keepalive: true,
+          mode: "cors"
+        }).catch(function () {});
+      } catch (_) {}
+    }
+    function cardMeta(el) {
+      var card = el && el.closest ? el.closest(".card") : null;
+      var titleEl = card ? card.querySelector(".card-title") : null;
+      var title = titleEl ? titleEl.textContent.trim() : "";
+      var box = card ? card.querySelector(".media-box") : null;
+      var id = (box && box.id ? box.id.replace(/^box-/, "") : "") || title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      var mbMatch = card ? (card.textContent || "").match(/(\d+(?:\.\d+)?)\s*MB/i) : null;
+      var bytes = mbMatch ? Math.round(parseFloat(mbMatch[1]) * 1048576) : undefined;
+      return { projectId: id || undefined, title: title || id || "video", bytes: bytes };
+    }
+    function trackPlay(meta) {
+      var key = meta.projectId || meta.title;
+      var now = Date.now();
+      if (recentPlays[key] && now - recentPlays[key] < 60000) return;
+      recentPlays[key] = now;
+      send({ type: "hub_play", projectId: meta.projectId, detail: "Played on screening hub: " + meta.title, bytes: meta.bytes });
+    }
+    function checkUnlock() {
+      if (unlocked) return;
+      var app = document.getElementById("app");
+      if (app && getComputedStyle(app).display !== "none") {
+        unlocked = true;
+        send({ type: "hub_unlock", detail: "Unlocked " + WS + " screening hub (" + location.host + ")" });
+      }
+    }
+    var appEl = document.getElementById("app");
+    if (appEl && window.MutationObserver) {
+      new MutationObserver(checkUnlock).observe(appEl, { attributes: true, attributeFilter: ["style", "class"] });
+    }
+    var errEl = document.getElementById("error-msg");
+    if (errEl && window.MutationObserver) {
+      new MutationObserver(function () {
+        var msg = (errEl.textContent || "").trim();
+        if (msg) send({ type: "hub_login_failed", detail: "Wrong password on " + WS + " screening hub" });
+      }).observe(errEl, { childList: true, characterData: true, subtree: true });
+    }
+    setTimeout(checkUnlock, 600);
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var box = t.closest(".media-box");
+      if (box && !box.querySelector("video")) {
+        trackPlay(cardMeta(box));
+        return;
+      }
+      var dl = t.closest(".dl-btn");
+      if (dl) {
+        var m = cardMeta(dl);
+        send({ type: "hub_download", projectId: m.projectId, detail: "Downloaded from screening hub: " + m.title, bytes: m.bytes });
+        return;
+      }
+      var aud = t.closest(".aud-play-btn");
+      if (aud) {
+        var ac = aud.closest(".aud-card");
+        var vName = ac && ac.querySelector(".aud-name") ? ac.querySelector(".aud-name").textContent.trim() : "voice";
+        send({ type: "hub_audition", detail: "Auditioned " + vName + " on screening hub" });
+      }
+    }, true);
+    document.addEventListener("play", function (e) {
+      var vid = e.target;
+      if (!vid || vid.tagName !== "VIDEO") return;
+      var m = cardMeta(vid);
+      if (m.projectId || m.title) trackPlay(m);
+    }, true);
+  })();
+  </script>
 </body>
 </html>
